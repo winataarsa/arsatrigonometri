@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Publication-Grade A4 Print / PDF Stylesheet
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 13mm 12mm 14mm 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.48 !important;
+  }
+
+  .no-print,
+  .app-header,
+  .stats-strip,
+  .toast,
+  #view-bank,
+  #view-quiz,
+  #view-blueprint,
+  #print-controls-panel {
+    display: none !important;
+  }
+
+  #view-print {
+    display: block !important;
+  }
+
+  .container {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .paper-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .exam-q-item {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 9pt !important;
+    font-size: 10pt !important;
+  }
+
+  .trig-figure {
+    border: 0.6pt solid #cbd5e1 !important;
+    padding: 4pt 6pt !important;
+    margin: 5pt auto !important;
+    max-width: 100% !important;
+    break-inside: avoid !important;
+  }
+
+  .trig-svg {
+    max-height: 155pt !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  .section-break {
+    page-break-before: always !important;
+    break-before: page !important;
+    border-top: none !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .exam-key-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
+  }
+}

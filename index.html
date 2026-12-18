@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrigoBank 300 — Bank Soal Trigonometri SMA (L1/L2/L3 &amp; Diagram SVG)</title>
+
+  <!-- KaTeX CDN (otomatis fallback ke renderer offline bila tidak ada internet) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">sin</div>
+        <div>
+          <h1 class="brand-title">TrigoBank 300 — Bank Soal Trigonometri SMA</h1>
+          <div class="brand-subtitle">Kelas 10–11 · L1 (20%) · L2 (50%) · L3 (30%) · 25% Soal Bergambar SVG · Kunci &amp; Pembahasan</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Navigasi utama">
+        <button class="nav-tab active" data-view="bank" type="button">
+          Bank Soal <span class="tab-pill" id="nav-count-all">300</span>
+        </button>
+        <button class="nav-tab" data-view="quiz" type="button">
+          Mode Latihan
+        </button>
+        <button class="nav-tab" data-view="blueprint" type="button">
+          Kisi-Kisi &amp; Statistik
+        </button>
+        <button class="nav-tab" data-view="print" type="button">
+          Cetak PDF / Ujian <span class="tab-pill" id="nav-count-selected">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary KPI Strip -->
+    <section class="stats-strip no-print" aria-label="Ringkasan distribusi bank soal">
+      <div class="stat-card total clickable" id="kpi-total" title="Tampilkan semua soal">
+        <span class="stat-label">Total Bank Soal</span>
+        <div class="stat-value-row">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-pct">100%</span>
+        </div>
+      </div>
+      <div class="stat-card l1 clickable" id="kpi-l1" title="Filter Level L1 (Pengetahuan & Pemahaman)">
+        <span class="stat-label">Level L1 (C1–C2)</span>
+        <div class="stat-value-row">
+          <span class="stat-value" id="stat-l1">0</span>
+          <span class="stat-pct" id="stat-l1-pct">20%</span>
+        </div>
+      </div>
+      <div class="stat-card l2 clickable" id="kpi-l2" title="Filter Level L2 (Aplikasi)">
+        <span class="stat-label">Level L2 (C3)</span>
+        <div class="stat-value-row">
+          <span class="stat-value" id="stat-l2">0</span>
+          <span class="stat-pct" id="stat-l2-pct">50%</span>
+        </div>
+      </div>
+      <div class="stat-card l3 clickable" id="kpi-l3" title="Filter Level L3 (Penalaran HOTS)">
+        <span class="stat-label">Level L3 (HOTS)</span>
+        <div class="stat-value-row">
+          <span class="stat-value" id="stat-l3">0</span>
+          <span class="stat-pct" id="stat-l3-pct">30%</span>
+        </div>
+      </div>
+      <div class="stat-card diag clickable" id="kpi-diag" title="Filter soal bergambar SVG">
+        <span class="stat-label">Soal Bergambar SVG</span>
+        <div class="stat-value-row">
+          <span class="stat-value" id="stat-diag">0</span>
+          <span class="stat-pct" id="stat-diag-pct">25%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 1: BANK SOAL EXPLORER
+         ==================================================================== -->
+    <section id="view-bank">
+      <div class="panel">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="filter-search">Pencarian Soal / Kode / Subtopik</label>
+            <input id="filter-search" class="input" type="search" placeholder="Cari mis. TRG-045, elevasi, aturan kosinus, grafik, sin 2x..." />
+          </div>
+          <div class="field">
+            <label for="filter-topic">Topik Materi (10 Topik)</label>
+            <select id="filter-topic" class="select">
+              <option value="all">Semua Topik (1–10)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-level">Level Kognitif</label>
+            <select id="filter-level" class="select">
+              <option value="all">Semua Level (L1–L3)</option>
+              <option value="L1">L1 — Pemahaman (20%)</option>
+              <option value="L2">L2 — Aplikasi (50%)</option>
+              <option value="L3">L3 — Penalaran HOTS (30%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-diagram">Gambar / Diagram</label>
+            <select id="filter-diagram" class="select">
+              <option value="all">Semua Soal</option>
+              <option value="with">Bergambar SVG Saja</option>
+              <option value="without">Tanpa Gambar Saja</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-per-page">Tampilkan / Hal.</label>
+            <select id="filter-per-page" class="select">
+              <option value="15" selected>15 soal</option>
+              <option value="30">30 soal</option>
+              <option value="60">60 soal</option>
+              <option value="300">Semua (300)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="result-count" id="bank-result-count">Menampilkan 0 soal</div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btn-toggle-all-solutions">Tampilkan Semua Pembahasan</button>
+            <button type="button" class="btn btn-sm" id="btn-select-filtered">Pilih Hasil Filter ke Paket Cetak</button>
+            <button type="button" class="btn btn-sm" id="btn-clear-selected">Kosongkan Pilihan (<span id="selected-inline-count">0</span>)</button>
+            <button type="button" class="btn btn-sm" id="btn-reset-filters">Reset Filter</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="question-list" class="question-list"></div>
+      <div id="bank-pagination" class="pagination"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: INTERACTIVE QUIZ / LATIHAN MODE
+         ==================================================================== -->
+    <section id="view-quiz" class="hidden">
+      <div id="quiz-setup">
+        <div class="panel">
+          <h2 style="margin: 0 0 0.25rem; font-size: 1.15rem;">Pilih Paket Latihan / Simulasi CBT</h2>
+          <p style="margin: 0 0 1rem; color: var(--text-muted); font-size: 0.88rem;">
+            Kerjakan soal secara interaktif dan dapatkan analisis skor per level kognitif (L1, L2, L3) serta pembahasan lengkap.
+          </p>
+
+          <div class="quiz-presets">
+            <div class="preset-card">
+              <div>
+                <h3 class="preset-title">Simulasi Proporsional (20 Soal)</h3>
+                <p class="preset-desc">Tepat 4 L1 (20%), 10 L2 (50%), 6 L3 (30%) dengan 5 soal bergambar SVG acak lintas 10 topik.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-preset="proportional-20">Mulai Simulasi</button>
+            </div>
+            <div class="preset-card">
+              <div>
+                <h3 class="preset-title">Khusus Soal Bergambar (15 Soal)</h3>
+                <p class="preset-desc">Latihan intensif membaca segitiga, lingkaran satuan, grafik fungsi, elevasi, dan navigasi bearing.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-preset="diagrams-15">Mulai Latihan</button>
+            </div>
+            <div class="preset-card">
+              <div>
+                <h3 class="preset-title">Tantangan HOTS L3 (15 Soal)</h3>
+                <p class="preset-desc">Kumpulan 15 soal penalaran tingkat tinggi (C4–C6) gaya UTBK-SNBT dan seleksi PTN.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-preset="hots-15">Mulai HOTS</button>
+            </div>
+            <div class="preset-card">
+              <div>
+                <h3 class="preset-title">Pemantapan Dasar L1–L2 (15 Soal)</h3>
+                <p class="preset-desc">Penguatan konsep dasar, sudut istimewa, sudut berelasi, dan aplikasi rumus standar.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-preset="foundation-15">Mulai Dasar</button>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+            <h3 style="margin: 0 0 0.7rem; font-size: 0.96rem;">Atau Buat Latihan Kustom</h3>
+            <div class="filter-grid" style="grid-template-columns: 1.6fr 1fr 1fr 1fr auto;">
+              <div class="field">
+                <label for="quiz-topic">Topik</label>
+                <select id="quiz-topic" class="select">
+                  <option value="all">Semua Topik (Acak)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="quiz-level">Level</label>
+                <select id="quiz-level" class="select">
+                  <option value="all">Semua Level</option>
+                  <option value="L1">L1 Saja</option>
+                  <option value="L2">L2 Saja</option>
+                  <option value="L3">L3 Saja</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="quiz-diagram">Gambar</label>
+                <select id="quiz-diagram" class="select">
+                  <option value="all">Campuran (~25%)</option>
+                  <option value="with">Bergambar Saja</option>
+                  <option value="without">Tanpa Gambar</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="quiz-count">Jumlah Soal</label>
+                <select id="quiz-count" class="select">
+                  <option value="10">10 Soal</option>
+                  <option value="20" selected>20 Soal</option>
+                  <option value="30">30 Soal</option>
+                  <option value="40">40 Soal</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-start-custom-quiz">Mulai Kustom</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-active" class="hidden"></div>
+      <div id="quiz-result" class="hidden"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: KISI-KISI & STATISTIK (BLUEPRINT)
+         ==================================================================== -->
+    <section id="view-blueprint" class="hidden">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem;">Matriks Kisi-Kisi &amp; Distribusi 300 Soal Trigonometri</h2>
+            <p style="margin:0.2rem 0 0; font-size:0.86rem; color:var(--text-muted);">
+              Audit otomatis komposisi level kognitif (L1 20% · L2 50% · L3 30%), proporsi soal bergambar (25%), dan sebaran kunci jawaban.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn btn-soft btn-sm" id="btn-export-json">Unduh Bank Soal (.json)</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700; margin-bottom:0.35rem;">
+            <span style="color:var(--l1);" id="bar-lbl-l1">L1: 20%</span>
+            <span style="color:var(--l2);" id="bar-lbl-l2">L2: 50%</span>
+            <span style="color:var(--l3);" id="bar-lbl-l3">L3: 30%</span>
+          </div>
+          <div class="bar-track" id="level-bar-track">
+            <div class="bar-seg-l1" style="width:20%"></div>
+            <div class="bar-seg-l2" style="width:50%"></div>
+            <div class="bar-seg-l3" style="width:30%"></div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table" id="blueprint-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Topik Materi</th>
+                <th class="num">Jenjang</th>
+                <th class="num">L1 (20%)</th>
+                <th class="num">L2 (50%)</th>
+                <th class="num">L3 (30%)</th>
+                <th class="num">Total</th>
+                <th class="num">Bergambar SVG</th>
+                <th class="num">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="blueprint-tbody"></tbody>
+            <tfoot id="blueprint-tfoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin: 0 0 0.7rem; font-size: 1rem;">Sebaran Kunci Jawaban &amp; Tipe Diagram SVG</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;" id="blueprint-extra"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: PRINT PDF / EXAM PAPER STUDIO
+         ==================================================================== -->
+    <section id="view-print" class="hidden">
+      <div class="panel no-print" id="print-controls-panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.9rem;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem;">Studio Cetak Naskah Ujian (PDF / Print / Word)</h2>
+            <p style="margin:0.2rem 0 0; font-size:0.86rem; color:var(--text-muted);">
+              Susun naskah soal siap cetak A4 dengan diagram SVG tajam, kop ujian kustom, kunci jawaban, dan pembahasan terpisah.
+            </p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="btn-do-print">Cetak / Simpan PDF</button>
+            <button type="button" class="btn btn-soft" id="btn-export-word">Unduh Format Word (.doc)</button>
+          </div>
+        </div>
+
+        <div class="print-controls-grid">
+          <div class="field">
+            <label for="print-source">Sumber Soal yang Dicetak</label>
+            <select id="print-source" class="select">
+              <option value="prop-40">Paket Proporsional Otomatis — 40 Soal (8 L1, 20 L2, 12 L3, 10 Gambar)</option>
+              <option value="prop-30">Paket Proporsional Otomatis — 30 Soal (6 L1, 15 L2, 9 L3, 8 Gambar)</option>
+              <option value="prop-20">Paket Proporsional Otomatis — 20 Soal (4 L1, 10 L2, 6 L3, 5 Gambar)</option>
+              <option value="selected">Soal Terpilih di Keranjang (<span id="opt-sel-cnt">0</span> soal)</option>
+              <option value="filtered">Hasil Filter Bank Soal Saat Ini</option>
+              <option value="all">Seluruh Bank Soal (300 Soal Lengkap)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="print-school">Nama Sekolah / Institusi</label>
+            <input id="print-school" class="input" type="text" value="SMA NEGERI / SEKOLAH MENENGAH ATAS" />
+          </div>
+          <div class="field">
+            <label for="print-title">Judul Naskah Ujian</label>
+            <input id="print-title" class="input" type="text" value="PENILAIAN SUMATIF MATEMATIKA — TRIGONOMETRI" />
+          </div>
+          <div class="field">
+            <label for="print-class">Kelas / Semester</label>
+            <input id="print-class" class="input" type="text" value="X & XI / Kurikulum Merdeka" />
+          </div>
+          <div class="field">
+            <label for="print-duration">Alokasi Waktu</label>
+            <input id="print-duration" class="input" type="text" value="90 Menit" />
+          </div>
+          <div class="field">
+            <label for="print-cols">Tata Letak Kolom</label>
+            <select id="print-cols" class="select">
+              <option value="1" selected>1 Kolom (Nyaman untuk Diagram &amp; Persamaan)</option>
+              <option value="2">2 Kolom (Hemat Kertas Naskah Ujian)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="print-show-badges" checked />
+            Tampilkan label level (L1/L2/L3) &amp; kode soal
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="print-include-key" checked />
+            Sertakan halaman Kunci Jawaban
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="print-include-solutions" checked />
+            Sertakan halaman Pembahasan Lengkap
+          </label>
+          <button type="button" class="btn btn-sm" id="btn-reshuffle-print">Acak Ulang Paket Proporsional</button>
+        </div>
+      </div>
+
+      <div class="paper-sheet" id="print-preview-sheet"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data Batches (classic scripts work smoothly on both file:// and http://) -->
+  <script src="js/topics.js"></script>
+  <script src="js/math-renderer.js"></script>
+  <script src="js/diagrams.js"></script>
+  <script src="data/batch1.js"></script>
+  <script src="data/batch2.js"></script>
+  <script src="data/batch3.js"></script>
+  <script src="data/batch4.js"></script>
+  <script src="data/batch5.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
